@@ -210,7 +210,7 @@ footer a{color:var(--gold)}
     <div class="tier featured" data-tier="residency">
       <div class="num">03 · By Application</div>
       <h3>Executive Residency</h3>
-      <div class="price"><span data-price="king">$2,500</span> – <span data-price="torch">$3,000</span></div>
+      <div class="price"><span data-price="king">$2,500</span></div>
       <div class="cap" data-cap="residency">3 artists only</div>
       <p class="promise">Spend an entire weekend working on your career with a music executive.</p>
       <ul>
@@ -275,19 +275,19 @@ footer a{color:var(--gold)}
       <ul>
         <li>Two nights in a private King Suite</li><li>Two four-hour recording sessions, one in each studio</li><li>Engineer on every session</li><li>Pre-arrival assessment</li><li>Private A&amp;R strategy sessions</li><li>Personalized 2027 Artist Blueprint</li><li>Welcome dinner + Sunday breakfast</li><li>Sunday event access</li><li>Follow-up consultation</li>
       </ul>
-      <a href="#apply" class="btn btn-outline" data-apply="king">Apply for a King Suite</a>
+      <a href="#apply" class="btn btn-outline" data-apply="king">Apply</a>
     </div>
     <div class="tier featured" data-tier="torch">
       <img class="shot" src="../images/g-president-suite-california-king-bed.jpg" alt="The Torch Presidential Suite at Torch ATL" loading="lazy" width="1500" height="1000">
       <div class="num">Torch Presidential Suite</div>
       <h3>Torch Presidential Suite Residency</h3>
-      <div class="price" data-price="torch">$3,000</div>
+      <div class="price" data-price="torch">$2,500</div>
       <div class="cap" data-cap="torch">1 suite</div>
       <ul>
         <li>Everything in the King Suite Residency</li><li>The largest suite on the property</li><li>Private balcony</li><li>Jacuzzi tub and rain shower</li>
       </ul>
-      <p class="blurb">The professional services are identical in both packages. The difference is the suite.</p>
-      <a href="#apply" class="btn btn-gold" data-apply="torch">Apply for the Torch Suite</a>
+      <p class="blurb">Every residency is $2,500 with the same professional services. The first artist to secure their spot gets the Torch Presidential Suite.</p>
+      <a href="#apply" class="btn btn-gold" data-apply="king">Apply</a>
     </div>
   </div>
 
@@ -338,7 +338,7 @@ footer a{color:var(--gold)}
     <details><summary>Who is the residency for?</summary><p>Artists with real records and a real decision to make about 2027: what to release, who you are to a listener, where to put your time and money. If you are still finishing your first songs, come on Sunday.</p></details>
     <details><summary>What do I leave the residency with?</summary><p>Your personalized 2027 Artist Blueprint, the recordings from your two sessions, and a follow-up consultation after the weekend. The Blueprint is a structured plan personalized to you, with a six-month release roadmap and a 90-day action plan.</p></details>
     <details><summary>What is included in the recording sessions?</summary><p>Eight hours of studio time, four in each room, with a Torch engineer. Production, beats, mixing and mastering are not included, and no number of finished songs is guaranteed. Arrive with your beats and ideas ready and you will get the most from the time. You own what you record.</p></details>
-    <details><summary>How does residency payment work?</summary><p>Accepted artists pay a 50% deposit within 48 hours to secure the suite. The balance is due December 8. Artists accepted in the final days before that date pay in full. Payment is by card through Square.</p></details>
+    <details><summary>How does residency payment work?</summary><p>Every residency is $2,500. The first artist to secure their spot gets the Torch Presidential Suite, and the next two get the King Suites. Accepted artists pay a 50% deposit within 48 hours to secure the suite. The balance is due December 8. Artists accepted in the final days before that date pay in full. Payment is by card through Square.</p></details>
     <details><summary>How does the VIP consultation work?</summary><p>At checkout you submit one record, your profiles and your biggest career challenge. Your private 15-minute A&amp;R consultation is held by video call the week after the event, so it is prepared and not rushed. You pick your time from a link sent after the event.</p></details>
     <details><summary>Where is Torch?</summary><p>A private creative estate in metro Atlanta. The address and gate instructions go to confirmed residents and ticket holders by email 48 hours before.</p></details>
     <details><summary>Refunds and transfers?</summary><p>Sunday tickets are non-refundable. You can transfer a ticket to another artist by emailing admin@torchatl.com before December 12. Residency deposits are non-refundable once your suite is secured. If Torch cancels or moves the event, you choose a full refund or the new date.</p></details>
@@ -351,11 +351,8 @@ footer a{color:var(--gold)}
   <p class="lead">We listen to every record submitted. Accepted artists get a private link and 48 hours to secure their suite.</p>
   <div class="form-card">
     <form id="apply-form" novalidate>
-      <div class="field" style="margin-bottom:8px"><label>Suite preference *</label></div>
-      <div class="tier-pick">
-        <label><input type="radio" name="tier" value="king" checked><b>King Suite</b> · <span data-price="king">$2,500</span><small>Two nights · 2 suites</small></label>
-        <label><input type="radio" name="tier" value="torch"><b>Torch Presidential Suite</b> · <span data-price="torch">$3,000</span><small>Largest suite, balcony, Jacuzzi tub · 1 suite</small></label>
-      </div>
+      <input type="hidden" name="tier" value="king">
+      <p class="form-note" style="margin-bottom:18px">Every residency is <span data-price="king">$2,500</span>. The first artist to secure their spot gets the Torch Presidential Suite. The next two get the King Suites.</p>
       <div class="row2">
         <div class="field"><label>Full name *</label><input name="fullName" type="text" required autocomplete="name"></div>
         <div class="field"><label>Artist name</label><input name="stageName" type="text"></div>
@@ -470,7 +467,7 @@ footer a{color:var(--gold)}
       if(t.residency){
         open += t.remaining;
         if(cap){ cap.textContent = t.soldOut ? 'Taken' : t.remaining + ' of ' + t.cap + (t.cap>1?' suites':' suite') + ' open'; cap.className = 'cap' + (t.soldOut?' out':''); }
-        if(t.soldOut){ var rad = $('input[name=tier][value="'+k+'"]'); if(rad){ rad.disabled = true; rad.checked = false; } }
+        if(t.soldOut){ var rad = $('input[name=tier][value="'+k+'"]'); if(rad && rad.type === 'radio'){ rad.disabled = true; rad.checked = false; } }
       } else {
         PRICE[k] = t.priceCents; OUT[k] = t.soldOut;
         if(cap){
