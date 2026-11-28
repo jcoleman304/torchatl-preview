@@ -31,6 +31,16 @@ h1{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,42px
 .row .k{color:var(--gray);letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding-top:3px;white-space:nowrap}
 .row .v{color:var(--cream);text-align:right}
 .row.total .v{color:var(--white);font-weight:600;font-size:18px}
+.choose{margin:30px 0 -10px}
+.choose h2{margin-bottom:4px}
+.choose .opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer}
+.opt.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,175,55,.09),var(--panel) 60%)}
+.opt input{width:18px;height:18px;margin-top:4px;accent-color:var(--gold);flex:none}
+.opt .nm{font-family:var(--font-display);font-size:19px;color:var(--white);font-weight:600}
+.opt .nm small{font-family:var(--font-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-left:8px;font-weight:400}
+.opt .ds{font-size:13.5px;color:var(--silver)}
+.opt .pr{margin-left:auto;white-space:nowrap;color:var(--cream);font-size:14px;padding-top:3px}
 .section{margin-top:34px}
 h2{font-family:var(--font-display);font-size:22px;color:var(--white);font-weight:600;margin-bottom:10px}
 .terms{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:13.5px;color:var(--silver);line-height:1.7}
@@ -73,6 +83,12 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:20px;border-to
     <h1><span id="first"></span>, you're approved.</h1>
     <p class="lead">Welcome to Torch ATL. Your membership terms are below. Accept, add a card, and your portal login arrives by email the moment payment clears.</p>
     <blockquote class="quote hidden" id="note"></blockquote>
+
+    <div class="choose hidden" id="choose">
+      <h2>Choose your membership</h2>
+      <p class="fine" style="margin-top:0">You were approved for <span id="offered-name"></span>. You are welcome to choose a different membership below; the terms and the amount due today update with your choice.</p>
+      <div class="opts" id="opts" role="radiogroup" aria-label="Membership"></div>
+    </div>
 
     <div class="card">
       <div class="tier"><small>Your membership</small><span id="tier-name"></span> <span id="founding" class="hidden" style="font-size:14px;color:var(--gray);font-family:var(--font-body);font-weight:400">· Founding member</span></div>
@@ -145,7 +161,7 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:20px;border-to
   var $ = function(id){ return document.getElementById(id); };
   var money = function(c){ return '$' + (c/100).toLocaleString('en-US'); };
   var show = function(id){ ['loading','bad','offer','done'].forEach(function(x){ $(x).classList.toggle('hidden', x!==id); }); };
-  var invite = null, card = null;
+  var invite = null, card = null, chosen = null;
 
   function fail(title, msg){ $('bad-title').textContent = title; $('bad-msg').textContent = msg || ''; show('bad'); }
 
@@ -159,21 +175,50 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:20px;border-to
   function render(v){
     $('first').textContent = v.firstName;
     if(v.note){ $('note').textContent = '“' + v.note + '”'; $('note').classList.remove('hidden'); }
-    $('tier-name').textContent = v.tier.name;
     if(v.founding) $('founding').classList.remove('hidden');
-    $('built-for').textContent = '';
     if(v.founding) $('founding-term').classList.remove('hidden');
+    if(v.expiresAt){ $('expires').textContent = 'This offer is held for you until ' + new Date(v.expiresAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) + '.'; }
+    var opts = v.options || [];
+    if(opts.length > 1){
+      $('offered-name').textContent = v.offeredTier || v.tier.name;
+      var box = $('opts'); box.textContent = '';
+      opts.forEach(function(o, i){
+        var lab = document.createElement('label'); lab.className = 'opt' + (i===0 ? ' on' : '');
+        var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'tier-choice'; inp.value = o.tier.name; inp.checked = i===0;
+        var mid = document.createElement('div');
+        var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = o.tier.name;
+        if(i===0){ var tag = document.createElement('small'); tag.textContent = 'Your offer'; nm.appendChild(tag); }
+        var ds = document.createElement('div'); ds.className = 'ds'; ds.textContent = o.tier.builtFor || '';
+        mid.appendChild(nm); mid.appendChild(ds);
+        var pr = document.createElement('div'); pr.className = 'pr'; pr.textContent = money(o.tier.monthlyRate*100) + ' / month';
+        lab.appendChild(inp); lab.appendChild(mid); lab.appendChild(pr);
+        inp.addEventListener('change', function(){
+          Array.prototype.forEach.call(box.children, function(c){ c.classList.remove('on'); });
+          lab.classList.add('on'); chosen = o; renderTerms(o, v);
+        });
+        box.appendChild(lab);
+      });
+      $('choose').classList.remove('hidden');
+    }
+    chosen = opts[0] || v;
+    renderTerms(chosen, v);
+    show('offer');
+  }
+
+  // The parts of the page that depend on which membership is selected.
+  function renderTerms(o, offer){
+    var v = o, test = offer.test;
+    $('tier-name').textContent = o.tier.name;
+    $('built-for').textContent = '';
     $('rate').textContent = money(v.tier.monthlyRate*100); $('rate2').textContent = money(v.tier.monthlyRate*100);
     $('hours').textContent = v.tier.hours;
-    if(v.tier.spacesLabel){ $('spaces').textContent = v.tier.spacesLabel; $('spaces-row').classList.remove('hidden'); }
+    $('spaces').textContent = v.tier.spacesLabel || ''; $('spaces-row').classList.toggle('hidden', !v.tier.spacesLabel);
     $('engineer').textContent = v.tier.engineerIncluded ? 'A Torch engineer is included on every session' : 'Bring your own, or book one of ours at the member rate';
     $('window').textContent = v.tier.bookingWindowLabel;
     $('extra').textContent = v.tier.extraHourRate;
     $('discount').textContent = v.tier.memberDiscount;
-    if(v.initiationCents){ $('init').textContent = money(v.initiationCents); $('init-row').classList.remove('hidden'); }
-    $('due').textContent = money(v.dueTodayCents) + (v.test ? ' (test charge)' : '');
-    if(v.expiresAt){ $('expires').textContent = 'This offer is held for you until ' + new Date(v.expiresAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) + '.'; }
-    show('offer');
+    $('init').textContent = v.initiationCents ? money(v.initiationCents) : ''; $('init-row').classList.toggle('hidden', !v.initiationCents);
+    $('due').textContent = money(v.dueTodayCents) + (test ? ' (test charge)' : '');
   }
 
   function loadScript(src){ return new Promise(function(res, rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=function(){ rej(new Error('Could not load payment form')); }; document.head.appendChild(s); }); }
@@ -202,7 +247,7 @@ footer{text-align:center;color:var(--gray);font-size:12px;padding:20px;border-to
     try{
       var t = await card.tokenize();
       if(t.status !== 'OK'){ throw new Error((t.errors && t.errors[0] && t.errors[0].message) || 'Please check your card details.'); }
-      var r = await getJSON('/invitations/'+encodeURIComponent(token)+'/accept', { method:'POST', body: JSON.stringify({ sourceId: t.token, agree: true }) });
+      var r = await getJSON('/invitations/'+encodeURIComponent(token)+'/accept', { method:'POST', body: JSON.stringify({ sourceId: t.token, agree: true, tier: chosen && chosen.tier ? chosen.tier.name : undefined }) });
       $('done-first').textContent = (r.name||'').split(' ')[0];
       $('done-tier').textContent = r.tier + (r.founding ? ' Founding' : '');
       $('done-amt').textContent = money(r.paidCents);
