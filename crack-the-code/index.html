@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Crack The Code: The 2027 Artist Blueprint">
 <meta property="og:description" content="Dec 11–13, 2026 at Torch ATL. Mixer tickets from $40. VIP with a private A&R consultation. Three Executive Residency suites by application.">
+<meta property="og:image" content="https://torchatl.com/images/hero-lounge.jpg">
 <meta property="og:url" content="https://torchatl.com/crack-the-code/">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230A0A0A' width='100' height='100' rx='12'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23D4AF37' font-family='Georgia'>T</text></svg>">
@@ -41,7 +42,11 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 /* hero */
-.hero{padding:120px 0 96px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.10),transparent 60%)}
+.hero{padding:120px 0 96px;text-align:center;background:linear-gradient(180deg,rgba(10,10,10,.78),rgba(10,10,10,.90) 70%,var(--black)),url('../images/hero-lounge.jpg') center 40%/cover no-repeat}
+.photos{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:40px}
+.photos img{width:100%;height:340px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.tier img.shot{width:100%;height:210px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:22px}
+@media(max-width:720px){.photos{grid-template-columns:1fr}.photos img{height:230px}.tier img.shot{height:190px}}
 .hero h1{font-size:clamp(44px,8vw,96px);letter-spacing:.06em;margin:18px 0 10px}
 .hero .tag{font-family:var(--font-serif);font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--cream)}
 .hero .when{margin:28px 0 36px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
@@ -193,7 +198,7 @@ footer a{color:var(--gold)}
       <div class="cap" data-cap="residency">3 artists only</div>
       <p class="promise">Work with an executive to develop your music and build your career strategy.</p>
       <ul>
-        <li>Two nights in a private suite</li><li>Twelve hours of recording across two studios</li><li>Engineer on every session</li><li>Private A&amp;R strategy</li><li>Personalized 2027 roadmap</li><li>Mixer access + follow-up consultation</li>
+        <li>Two nights in a private suite</li><li>Eight hours of recording across two studios</li><li>Engineer on every session</li><li>Private A&amp;R strategy</li><li>Personalized 2027 roadmap</li><li>Mixer access + follow-up consultation</li>
       </ul>
       <a href="#apply" class="btn btn-gold">Apply · free</a>
     </div>
@@ -212,6 +217,10 @@ footer a{color:var(--gold)}
     <div><span class="t">All afternoon</span><h4>Open networking across the estate</h4></div>
     <div><span class="t">6:00 PM</span><h4>Close</h4></div>
   </div>
+  <div class="photos">
+    <img src="../images/membership-camp-circle.jpg" alt="Artists and producers gathered in the lounge at Torch ATL" loading="lazy" width="1179" height="774">
+    <img src="../images/g-04-162-studio-hero.jpg" alt="A recording suite at Torch ATL" loading="lazy" width="1500" height="1000">
+  </div>
   <p class="fine">This is a mixer, not a class. Come ready to play your music from your phone and trade contacts.</p>
 </div></section>
 
@@ -222,16 +231,18 @@ footer a{color:var(--gold)}
 
   <div class="suites">
     <div class="tier" data-tier="king">
+      <img class="shot" src="../images/g-king-suites.jpg" alt="A King Suite at Torch ATL" loading="lazy" width="1500" height="1000">
       <div class="num">King Suite</div>
       <h3>King Suite Residency</h3>
       <div class="price" data-price="king">$2,500</div>
       <div class="cap" data-cap="king">2 suites</div>
       <ul>
-        <li>Two nights in a private King Suite</li><li>Two six-hour recording sessions, one in each studio</li><li>Engineer on every session</li><li>Pre-arrival assessment</li><li>Private A&amp;R strategy sessions</li><li>Personalized 2027 Artist Blueprint</li><li>Welcome dinner + Sunday breakfast</li><li>Mixer access</li><li>Follow-up consultation</li>
+        <li>Two nights in a private King Suite</li><li>Two four-hour recording sessions, one in each studio</li><li>Engineer on every session</li><li>Pre-arrival assessment</li><li>Private A&amp;R strategy sessions</li><li>Personalized 2027 Artist Blueprint</li><li>Welcome dinner + Sunday breakfast</li><li>Mixer access</li><li>Follow-up consultation</li>
       </ul>
       <a href="#apply" class="btn btn-outline" data-apply="king">Apply for a King Suite</a>
     </div>
     <div class="tier featured" data-tier="torch">
+      <img class="shot" src="../images/g-president-suite-california-king-bed.jpg" alt="The Torch Presidential Suite at Torch ATL" loading="lazy" width="1500" height="1000">
       <div class="num">Torch Presidential Suite</div>
       <h3>Torch Presidential Suite Residency</h3>
       <div class="price" data-price="torch">$3,000</div>
@@ -258,7 +269,7 @@ footer a{color:var(--gold)}
     <div>
       <div class="sub">How the time works</div>
       <ul class="plain">
-        <li>Each artist gets three six-hour blocks across Friday and Saturday.</li>
+        <li>Each artist gets three blocks across Friday and Saturday: two four-hour recording sessions and one strategy block.</li>
         <li><b>One block in Suite B</b> and <b>one in Suite C</b>, each with an engineer.</li>
         <li><b>One strategy block</b> built around your private A&amp;R session, with working assignments around it.</li>
         <li>Sunday morning: your individual roadmap review.</li>
@@ -268,9 +279,9 @@ footer a{color:var(--gold)}
 
   <div class="flow">
     <div class="day"><div class="d">Friday · Dec 11</div><h3>Arrive</h3>
-      <table><tr><td>12–2 PM</td><td>Check-in, orientation, group introduction</td></tr><tr><td>2–8 PM</td><td>First recording or strategy block</td></tr><tr><td>8:00 PM</td><td>Welcome dinner</td></tr><tr><td>9:00 PM</td><td>Group listening</td></tr></table></div>
+      <table><tr><td>12–2 PM</td><td>Check-in, orientation, group introduction</td></tr><tr><td>2–6 PM</td><td>First recording or strategy block</td></tr><tr><td>8:00 PM</td><td>Welcome dinner</td></tr><tr><td>9:00 PM</td><td>Group listening</td></tr></table></div>
     <div class="day"><div class="d">Saturday · Dec 12</div><h3>Build</h3>
-      <table><tr><td>9 AM–3 PM</td><td>Second block</td></tr><tr><td>3–4 PM</td><td>Meal and break</td></tr><tr><td>4–10 PM</td><td>Third block</td></tr></table></div>
+      <table><tr><td>10 AM–2 PM</td><td>Second block</td></tr><tr><td>2–3 PM</td><td>Meal and break</td></tr><tr><td>3–7 PM</td><td>Third block</td></tr></table></div>
     <div class="day"><div class="d">Sunday · Dec 13</div><h3>Leave with the plan</h3>
       <table><tr><td>9:00 AM</td><td>Breakfast</td></tr><tr><td>10 AM–12 PM</td><td>Individual roadmap reviews, checkout</td></tr><tr><td>2–6 PM</td><td>The mixer</td></tr></table></div>
   </div>
@@ -290,7 +301,7 @@ footer a{color:var(--gold)}
   <div class="faq" id="faq">
     <details><summary>Who is the residency for?</summary><p>Artists with real records and a real decision to make about 2027: what to release, who you are to a listener, where to put your time and money. If you are still finishing your first songs, come to the mixer.</p></details>
     <details><summary>What do I leave the residency with?</summary><p>Your personalized 2027 Artist Blueprint, the recordings from your two sessions, and a follow-up consultation after the weekend. The Blueprint is a structured plan personalized to you, with a six-month release roadmap and a 90-day action plan.</p></details>
-    <details><summary>What is included in the recording sessions?</summary><p>Twelve hours of studio time, six in each room, with a Torch engineer. Production, beats, mixing and mastering are not included, and no number of finished songs is guaranteed. Arrive with your beats and ideas ready and you will get the most from the time. You own what you record.</p></details>
+    <details><summary>What is included in the recording sessions?</summary><p>Eight hours of studio time, four in each room, with a Torch engineer. Production, beats, mixing and mastering are not included, and no number of finished songs is guaranteed. Arrive with your beats and ideas ready and you will get the most from the time. You own what you record.</p></details>
     <details><summary>How does residency payment work?</summary><p>Accepted artists pay a 50% deposit within 48 hours to secure the suite. The balance is due December 8. Artists accepted in the final days before that date pay in full. Payment is by card through Square.</p></details>
     <details><summary>How does the VIP consultation work?</summary><p>At checkout you submit one record, your profiles and your biggest career challenge. Your private 15-minute A&amp;R consultation is held by video call the week after the mixer, so it is prepared and not rushed. You pick your time from a link sent after the event.</p></details>
     <details><summary>Where is Torch?</summary><p>A private creative estate in metro Atlanta. The address and gate instructions go to confirmed residents and ticket holders by email 48 hours before.</p></details>
