@@ -47,7 +47,7 @@ Private creative estate, east side of Atlanta, Georgia. Create. Gather. Stay. Al
 - Sessions: Monday to Saturday, 3-hour minimum; unused hours roll into the next month
 - Member rate on Torch events, camps, stays, and hosting; first notice of new dates
 - Three-month minimum, then month to month
-- Membership rates are not published; they are shared privately after an in-person tour
+- Membership rates: Spark $500 a month, Flame $500 a month, Blaze $750 a month; three-month minimum, then month to month
 - Open to artists, producers, writers, podcasters, creators, and brand studios
 - Details at https://torchatl.com/membership/
 
