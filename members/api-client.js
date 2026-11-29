@@ -43,7 +43,9 @@ const TorchAPI = (() => {
 
     const response = await fetch(url, { ...options, headers });
 
-    if (response.status === 401) {
+    // A 401 with no session is a wrong email or access code at sign-in, not an
+    // expired session: let it fall through so the member sees the real reason.
+    if (response.status === 401 && token) {
       clearToken();
       window.dispatchEvent(new CustomEvent('torch:auth:expired'));
       throw new Error('Session expired — please log in again');
@@ -87,6 +89,15 @@ const TorchAPI = (() => {
       localStorage.setItem(USER_KEY, JSON.stringify(data.user));
       window.dispatchEvent(new CustomEvent('torch:auth:login', { detail: data.user }));
       return data;
+    },
+
+    // Forgotten access code: ask for a reset link, then choose a new code with it.
+    forgot(email) {
+      return post('/auth/member/forgot', { email });
+    },
+
+    resetAccessCode(token, newAccessCode) {
+      return post('/auth/member/reset', { token, newAccessCode });
     },
 
     async me() {

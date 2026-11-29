@@ -192,6 +192,74 @@ body {
     color: var(--text-muted);
 }
 
+.login-forgot {
+    margin-top: 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-forgot a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.login-forgot a:hover,
+.login-forgot a:focus-visible {
+    text-decoration: underline;
+}
+
+.login-alt {
+    margin-bottom: 24px;
+}
+
+.login-alt[hidden],
+#login-form[hidden] {
+    display: none;
+}
+
+.login-alt-intro {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.login-alt .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.login-alt label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-alt input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-alt input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+.login-alt input::placeholder {
+    color: var(--text-muted);
+}
+
 .login-note {
     font-size: 12px;
     color: var(--text-muted);

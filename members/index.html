@@ -46,6 +46,39 @@
                     <input type="password" id="login-code" placeholder="Enter your access code" required>
                 </div>
                 <button type="submit" class="btn primary full">Enter Portal</button>
+                <p class="login-forgot"><a href="#" onclick="showLoginView('forgot', event)">Forgot your access code?</a></p>
+            </form>
+
+            <!-- Forgot access code: ask for a reset link -->
+            <form id="forgot-form" class="login-alt" onsubmit="handleForgot(event)" hidden>
+                <p class="login-alt-intro">Enter the email on your membership and we will send you a link to choose a new access code.</p>
+                <div class="form-group">
+                    <label for="forgot-email">Email</label>
+                    <input type="email" id="forgot-email" placeholder="your@email.com" autocomplete="email" required>
+                </div>
+                <button type="submit" class="btn primary full">Send Reset Link</button>
+                <p class="login-forgot"><a href="#" onclick="showLoginView('login', event)">Back to sign in</a></p>
+            </form>
+
+            <!-- Forgot access code: link sent -->
+            <div id="forgot-sent" class="login-alt" hidden>
+                <p class="login-alt-intro">Check your email. If that address belongs to a member, a link to choose a new access code is on its way. It expires in 30 minutes.</p>
+                <p class="login-forgot"><a href="#" onclick="showLoginView('login', event)">Back to sign in</a></p>
+            </div>
+
+            <!-- Forgot access code: choose a new one (opened from the emailed link) -->
+            <form id="reset-form" class="login-alt" onsubmit="handleReset(event)" hidden>
+                <p class="login-alt-intro">Choose a new access code. Use at least 8 characters.</p>
+                <div class="form-group">
+                    <label for="reset-code">New Access Code</label>
+                    <input type="password" id="reset-code" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reset-code-confirm">Confirm Access Code</label>
+                    <input type="password" id="reset-code-confirm" placeholder="Type it again" minlength="8" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn primary full">Save Access Code</button>
+                <p class="login-forgot"><a href="#" onclick="showLoginView('login', event)">Back to sign in</a></p>
             </form>
 
             <p class="login-note">Membership by invitation only.</p>

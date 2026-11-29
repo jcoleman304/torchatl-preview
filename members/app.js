@@ -8,8 +8,16 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('preloader').classList.add('hidden');
     }, 1500);
 
+    // Opened from a "choose a new access code" email: go straight to that form.
+    const resetMatch = location.hash.match(/^#reset=([a-f0-9]{16,})$/i);
+    if (resetMatch) {
+        resetToken = resetMatch[1];
+        history.replaceState(null, '', location.pathname + location.search);
+        showLoginView('reset');
+    }
+
     // Check for existing session (cached login)
-    if (loadData() && currentMember && TorchAPI.auth.isAuthenticated()) {
+    if (!resetToken && loadData() && currentMember && TorchAPI.auth.isAuthenticated()) {
         showPortal();
         // Refresh from backend in background
         refreshProfile().then(() => {
@@ -105,8 +113,80 @@ async function handleLogin(event) {
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Sign In';
+            submitBtn.textContent = 'Enter Portal';
         }
+    }
+}
+
+// ---- Forgot access code ----
+let resetToken = null;
+
+// Sign-in screen shows one of: login, forgot, sent, reset.
+function showLoginView(view, event) {
+    if (event) event.preventDefault();
+    const views = { login: 'login-form', forgot: 'forgot-form', sent: 'forgot-sent', reset: 'reset-form' };
+    Object.keys(views).forEach((key) => {
+        document.getElementById(views[key]).hidden = key !== view;
+    });
+    if (view === 'forgot') {
+        const typed = document.getElementById('login-email').value.trim();
+        const field = document.getElementById('forgot-email');
+        if (typed && !field.value) field.value = typed;
+        field.focus();
+    }
+    if (view === 'reset') document.getElementById('reset-code').focus();
+}
+
+async function handleForgot(event) {
+    event.preventDefault();
+    const email = document.getElementById('forgot-email').value.toLowerCase().trim();
+    const btn = event.target.querySelector('button[type="submit"]');
+    if (!email) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+        await TorchAPI.auth.forgot(email);
+        showLoginView('sent');
+    } catch (err) {
+        console.error('[TORCH] Reset request failed:', err);
+        showToast(err.status ? err.message : 'We could not send the link. Check your connection and try again.', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+    }
+}
+
+async function handleReset(event) {
+    event.preventDefault();
+    const code = document.getElementById('reset-code').value;
+    const confirm = document.getElementById('reset-code-confirm').value;
+    const btn = event.target.querySelector('button[type="submit"]');
+
+    if (code.length < 8) {
+        showToast('Your access code must be at least 8 characters.', 'error');
+        return;
+    }
+    if (code !== confirm) {
+        showToast('The two access codes do not match.', 'error');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    try {
+        await TorchAPI.auth.resetAccessCode(resetToken, code);
+        resetToken = null;
+        clearSession();
+        event.target.reset();
+        showLoginView('login');
+        showToast('Your access code is updated. Sign in with your new code.', 'success');
+    } catch (err) {
+        console.error('[TORCH] Reset failed:', err);
+        showToast(err.status ? err.message : 'We could not save your access code. Check your connection and try again.', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Access Code';
     }
 }
 
