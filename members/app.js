@@ -90,6 +90,7 @@ async function handleLogin(event) {
             joinDate: (user.joinDate || '').split('T')[0],
             phone: user.phone,
             company: user.company,
+            hoursAllocated: user.hours && user.hours.allocated != null ? parseFloat(user.hours.allocated) : null,
             hoursUsed: user.hours ? parseFloat(user.hours.used) || 0 : 0,
             hoursScheduled: user.hours ? parseFloat(user.hours.scheduled) || 0 : 0,
             sessions: [],
@@ -116,6 +117,13 @@ async function handleLogin(event) {
             submitBtn.textContent = 'Enter Portal';
         }
     }
+}
+
+// Hours this member has for the month. The server's figure includes carried-over
+// and added hours; the plan's standard number is only a fallback.
+function memberHoursTotal(tier) {
+    const own = currentMember ? currentMember.hoursAllocated : null;
+    return (own != null && !isNaN(own)) ? own : ((tier && tier.hours) || 0);
 }
 
 // ---- Forgot access code ----
@@ -317,7 +325,8 @@ function populateDashboard() {
     if (!currentMember) return;
 
     const tier = currentMember.tierConfig || TIERS[currentMember.tier];
-    const hoursRemaining = (tier.hours || 0) - currentMember.hoursUsed - currentMember.hoursScheduled;
+    const hoursTotal = memberHoursTotal(tier);
+    const hoursRemaining = hoursTotal - currentMember.hoursUsed - currentMember.hoursScheduled;
 
     // Header info
     document.getElementById('header-member-name').textContent = currentMember.name.split(' ')[0];
@@ -359,14 +368,14 @@ function populateDashboard() {
     document.getElementById('access-code').textContent = '••••••';
 
     // Hours circle
-    const usedPercent = (currentMember.hoursUsed / tier.hours) * 100;
+    const usedPercent = hoursTotal ? (currentMember.hoursUsed / hoursTotal) * 100 : 0;
     const circumference = 2 * Math.PI * 45;
     const offset = circumference - (usedPercent / 100) * circumference;
 
     document.getElementById('hours-progress').style.strokeDasharray = circumference;
     document.getElementById('hours-progress').style.strokeDashoffset = offset;
     document.getElementById('hours-used').textContent = currentMember.hoursUsed;
-    document.getElementById('hours-total').textContent = tier.hours;
+    document.getElementById('hours-total').textContent = hoursTotal;
 
     // Hours breakdown
     document.getElementById('breakdown-used').textContent = currentMember.hoursUsed + ' hours';
@@ -390,7 +399,7 @@ function populateDashboard() {
 
     // Hours page stats
     document.getElementById('hours-remaining-big').textContent = hoursRemaining;
-    document.getElementById('stat-allocated').textContent = tier.hours;
+    document.getElementById('stat-allocated').textContent = hoursTotal;
     document.getElementById('stat-used').textContent = currentMember.hoursUsed;
     document.getElementById('stat-scheduled').textContent = currentMember.hoursScheduled;
     document.getElementById('stat-available').textContent = hoursRemaining;
@@ -572,7 +581,7 @@ function updateBookingSummary() {
 
         if (currentMember) {
             const tier = currentMember.tierConfig || TIERS[currentMember.tier];
-            const remaining = tier.hours - currentMember.hoursUsed - currentMember.hoursScheduled - credits;
+            const remaining = memberHoursTotal(tier) - currentMember.hoursUsed - currentMember.hoursScheduled - credits;
             document.getElementById('summary-remaining').textContent = remaining + ' hours remaining';
         }
 
@@ -662,7 +671,7 @@ async function submitBooking(event) {
         return;
     }
 
-    const available = tier.hours - currentMember.hoursUsed - currentMember.hoursScheduled;
+    const available = memberHoursTotal(tier) - currentMember.hoursUsed - currentMember.hoursScheduled;
     if (credits > available) {
         showToast(`You only have ${available} hours available (this session uses ${credits}).`, 'error');
         return;

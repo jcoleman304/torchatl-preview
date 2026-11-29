@@ -157,6 +157,7 @@ async function refreshProfile() {
             joinDate: (data.member.joinDate || '').split('T')[0],
             phone: data.member.phone,
             company: data.member.company,
+            hoursAllocated: data.hours.allocated != null ? parseFloat(data.hours.allocated) : null,
             hoursUsed: parseFloat(data.hours.used) || 0,
             hoursScheduled: parseFloat(data.hours.scheduled) || 0,
             sessions: (data.upcoming || []).map(b => ({
