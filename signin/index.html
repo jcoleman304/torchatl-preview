@@ -111,6 +111,23 @@
   .ack span { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .ack.optin { border-color: #3a3220; }
   .ack.hidden { display: none; }
+  .ack-group {
+    background: #121210; border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 16px 14px; margin-top: 12px;
+  }
+  .ack-group h4 { font-size: 15px; color: var(--cream); margin: 0 0 4px; font-weight: 600; }
+  .ack-group ul { list-style: none; margin: 0; padding: 0; }
+  .ack-group li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .ack-group li:first-child { border-top: none; }
+  .ack-group li b { display: block; font-size: 13.5px; color: var(--cream); margin-bottom: 2px; font-weight: 600; }
+  .ack-group .view-doc {
+    display: inline-block; margin-top: 8px;
+    background: none; border: 1px solid var(--gold); border-radius: 8px;
+    color: var(--gold); font-family: 'Inter', sans-serif; font-size: 12px;
+    letter-spacing: 1px; text-transform: uppercase; padding: 7px 14px; cursor: pointer;
+  }
+  .ack-group .ack { background: #1a1813; border-color: #3a3220; margin-top: 12px; }
+  .ack-group .ack b { margin-bottom: 0; }
   .ack .view-doc {
     display: inline-block; margin-top: 8px;
     background: none; border: 1px solid var(--gold); border-radius: 8px;
@@ -314,7 +331,7 @@
       <span>Under 18? Please see the front desk — a parent or guardian must complete a separate guardian form.</span></div>
     </div>
 
-    <h3 class="section">Acknowledgments <span style="color:var(--muted); text-transform:none; letter-spacing:0;">— each must be checked</span></h3>
+    <h3 class="section">Acknowledgments <span style="color:var(--muted); text-transform:none; letter-spacing:0;">— two boxes to check</span></h3>
     <div id="acks"></div>
 
     <h3 class="section">Optional</h3>
@@ -330,7 +347,7 @@
     </div>
 
     <h3 class="section">Signature</h3>
-    <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-top:8px;">By signing below I confirm I have read and agree to each acknowledgment checked above.</p>
+    <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-top:8px;">By signing below I confirm I have read and agree to the acknowledgments checked above.</p>
     <div class="sig-box">
       <canvas id="sig"></canvas>
       <div class="sig-line"></div><div class="sig-x">✕</div>
@@ -380,18 +397,23 @@
   var source = /[?&]src=qr/.test(location.search) ? 'phone' : 'ipad';
 
   // DRAFT acknowledgment language — pending review by counsel. Do not treat as final.
-  var ACKS = [
-    ['house_rules', 'House rules & conduct', 'I have reviewed and will follow Torch ATL house rules.'],
-    ['assumption_of_risk', 'Assumption of risk & release', 'I am entering a private residential estate and assume all risk of personal injury or property loss. I release Torch Music Corporation, its owners, agents, and employees from liability except for gross negligence or willful misconduct.'],
-    ['nda', 'Confidentiality / NDA', 'I will not disclose, describe, record, publish, or discuss any music, session, artist, guest, business matter, or the identity of anyone present at Torch ATL.'],
-    ['no_capture', 'No unauthorized capture', 'I will not photograph, film, or record any person, session, or workspace without express permission from the host and Torch management.'],
-    ['damage', 'Damage responsibility', 'I am financially responsible for damage I or my invited guests cause.'],
-    ['smoking', 'Smoking, hookah & open flame', 'Designated areas only. No candles, no open flame, no smoking indoors.'],
-    ['firearms', 'Firearms', 'Firearms and weapons are prohibited on the premises. This notice constitutes the property owner’s prohibition.'],
-    ['substances', 'Substances', 'No illegal substances. Torch reserves the right to remove any person for impairment or conduct.'],
-    ['surveillance', 'Surveillance notice', 'Exterior and common areas are monitored by video. No recording in bathrooms, bedrooms, or private areas.'],
-    ['animals', 'Animals on premises', 'Animals may occasionally be present on the property. Disclose any allergies or concerns at check-in.'],
-    ['removal', 'Removal', 'Torch may revoke access at any time, for any reason, without refund.']
+  // Two boxes to check. Each box covers every term listed in its group; the
+  // per-term keys are still what gets recorded on the signed waiver.
+  var ACK_GROUPS = [
+    { id: 'house', title: 'House rules & conduct', agree: 'I have read and agree to the house rules and conduct terms above.', items: [
+      ['house_rules', 'House rules', 'I have reviewed and will follow Torch ATL house rules.'],
+      ['damage', 'Damage responsibility', 'I am financially responsible for damage I or my invited guests cause.'],
+      ['smoking', 'Smoking, hookah & open flame', 'Designated areas only. No candles, no open flame, no smoking indoors.'],
+      ['firearms', 'Firearms', 'Firearms and weapons are prohibited on the premises. This notice constitutes the property owner’s prohibition.'],
+      ['substances', 'Substances', 'No illegal substances. Torch reserves the right to remove any person for impairment or conduct.'],
+      ['surveillance', 'Surveillance notice', 'Exterior and common areas are monitored by video. No recording in bathrooms, bedrooms, or private areas.'],
+      ['removal', 'Removal', 'Torch may revoke access at any time, for any reason, without refund.']
+    ] },
+    { id: 'release', title: 'Release & confidentiality', agree: 'I have read and agree to the release and confidentiality terms above.', items: [
+      ['assumption_of_risk', 'Assumption of risk & release', 'I am entering a private residential estate and assume all risk of personal injury or property loss. I release Torch Music Corporation, its owners, agents, and employees from liability except for gross negligence or willful misconduct.'],
+      ['nda', 'Confidentiality / NDA', 'I will not disclose, describe, record, publish, or discuss any music, session, artist, guest, business matter, or the identity of anyone present at Torch ATL.'],
+      ['no_capture', 'No unauthorized capture', 'I will not photograph, film, or record any person, session, or workspace without express permission from the host and Torch management.']
+    ] }
   ];
   // Shown and required only for an overnight stay / lock out.
   var OVERNIGHT_ACK = ['overnight', 'Overnight stay / lock out', 'I am staying overnight as an authorized lock-out or overnight guest. I will remain in authorized areas only, observe quiet hours, admit no additional visitors without Torch management approval, and understand overnight access may be ended at any time.'];
@@ -432,17 +454,28 @@
   };
 
   var acksEl = document.getElementById('acks');
-  ACKS.concat([OVERNIGHT_ACK]).forEach(function (a) {
-    var l = document.createElement('label');
-    l.className = 'ack' + (a[0] === 'overnight' ? ' hidden' : '');
-    l.id = 'ack-row-' + a[0];
-    l.style.margin = '10px 0 0';
-    l.innerHTML = '<input type="checkbox" data-ack="' + a[0] + '"><div><b>' + a[1] +
-      ' <span style="color:var(--gold)">*</span></b><span>' + a[2] + '</span>' +
-      (DOCS[a[0]] ? '<br><button type="button" class="view-doc" data-doc="' + a[0] + '">ⓘ&nbsp; View</button>' : '') +
-      '</div>';
-    acksEl.appendChild(l);
+  ACK_GROUPS.forEach(function (g) {
+    var box = document.createElement('div');
+    box.className = 'ack-group';
+    box.innerHTML = '<h4>' + g.title + '</h4><ul>' + g.items.map(function (a) {
+      return '<li><b>' + a[1] + '</b>' + a[2] +
+        (DOCS[a[0]] ? '<br><button type="button" class="view-doc" data-doc="' + a[0] + '">ⓘ&nbsp; View</button>' : '') +
+        '</li>';
+    }).join('') + '</ul>' +
+      '<label class="ack"><input type="checkbox" data-ack-group="' + g.id + '"><div><b>' + g.agree +
+      ' <span style="color:var(--gold)">*</span></b></div></label>';
+    acksEl.appendChild(box);
   });
+  // Overnight acknowledgment: its own box, shown only for an overnight stay / lock out.
+  (function (a) {
+    var l = document.createElement('label');
+    l.className = 'ack hidden';
+    l.id = 'ack-row-' + a[0];
+    l.style.margin = '12px 0 0';
+    l.innerHTML = '<input type="checkbox" data-ack="' + a[0] + '"><div><b>' + a[1] +
+      ' <span style="color:var(--gold)">*</span></b><span>' + a[2] + '</span></div>';
+    acksEl.appendChild(l);
+  })(OVERNIGHT_ACK);
 
   // --- document preview modal ---
   var docModal = document.getElementById('doc-modal');
@@ -457,7 +490,6 @@
   document.getElementById('doc-close-top').addEventListener('click', closeDoc);
   document.getElementById('doc-close-bottom').addEventListener('click', closeDoc);
   docModal.addEventListener('click', function (e) { if (e.target === docModal) closeDoc(); });
-  // The View buttons live inside the checkbox <label>: stop the click from toggling the box.
   acksEl.addEventListener('click', function (e) {
     var b = e.target.closest('.view-doc');
     if (!b) return;
@@ -644,12 +676,19 @@
       return showErr('err-full', 'The 18+ attestation is required — minors need a guardian form at the front desk.');
 
     var acks = {}, allChecked = true;
-    document.querySelectorAll('[data-ack]').forEach(function (c) {
-      if (c.dataset.ack === 'overnight' && !isOvernight) return; // only required for overnight stays
-      acks[c.dataset.ack] = c.checked;
-      if (!c.checked) allChecked = false;
+    ACK_GROUPS.forEach(function (g) {
+      var on = document.querySelector('[data-ack-group="' + g.id + '"]').checked;
+      g.items.forEach(function (a) { acks[a[0]] = on; });
+      if (!on) allChecked = false;
     });
-    if (!allChecked) return showErr('err-full', 'Please read and check every acknowledgment.');
+    if (isOvernight) { // only required for overnight stays
+      var oc = document.querySelector('[data-ack="overnight"]');
+      acks.overnight = oc.checked;
+      if (!oc.checked) allChecked = false;
+    }
+    if (!allChecked) return showErr('err-full', isOvernight
+      ? 'Please read and check both acknowledgment boxes and the overnight box.'
+      : 'Please read and check both acknowledgment boxes.');
     if (!drawn) return showErr('err-full', 'Please sign in the signature box.');
 
     var body = {
