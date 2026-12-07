@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<title>Estate Tour — TORCH ATL</title>
+<meta property="og:title" content="TORCH ATL — Estate Tour">
+<meta property="og:description" content="A short video tour of the TORCH ATL estate.">
+<meta property="og:image" content="https://torchatl.com/estate/walkthrough-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --gold: #D4AF37;
+    --cream: #F5F5F0;
+    --muted: #8a8a85;
+    --line: #2a2a28;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 60px;
+  }
+  header { text-align: center; margin-bottom: 34px; }
+  header .logo { width: min(60vw, 280px); height: auto; display: block; margin: 0 auto; }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 600;
+    margin-top: 22px;
+  }
+  .sub {
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rule { width: 60px; height: 2px; background: var(--gold); margin: 22px auto 0; }
+  .player {
+    width: 100%;
+    max-width: 1080px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+  }
+  video { display: block; width: 100%; height: auto; }
+  .note {
+    max-width: 640px;
+    text-align: center;
+    margin-top: 26px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .note b { color: var(--cream); font-weight: 500; }
+  .note a { color: var(--gold); text-decoration: none; }
+  .private {
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #55554f;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="../signin/logo.png" alt="TORCH ATL">
+    <h1>Estate Tour</h1>
+    <div class="sub">Private Creative Estate · Metro Atlanta</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="player">
+    <video controls playsinline preload="metadata"
+           poster="../estate/walkthrough-poster.jpg"
+           src="../camps/walkthrough.mp4"></video>
+  </div>
+
+  <p class="note">
+    The full TORCH ATL estate in a minute and a half: both studios, the lounges,
+    the guest suites, the deck and the grounds.<br>
+    <b>Dates and bookings:</b>
+    <a href="mailto:bookings@torchatl.com">bookings@torchatl.com</a>
+  </p>
+
+  <div class="private">1:26 · Sound on</div>
+</body>
+</html>
