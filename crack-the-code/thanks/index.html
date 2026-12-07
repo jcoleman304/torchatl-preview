@@ -21,7 +21,7 @@ a.btn:hover{border-color:var(--gold);color:var(--gold)}
 </head>
 <body><div class="card">
   <div class="logo">TORCH<span>ATL</span></div>
-  <div class="eyebrow">Crack The Code · The 2027 Artist Blueprint · Dec 11–13, 2026</div>
+  <div class="eyebrow">Crack The Code · The 2027 Artist Blueprint · Jan 15–17, 2027</div>
   <h1 id="h">You're in.</h1>
   <p id="p1">Your payment went through. A confirmation is on its way to your email.</p>
   <p id="p2"></p>
@@ -32,10 +32,10 @@ a.btn:hover{border-color:var(--gold);color:var(--gold)}
   var q = new URLSearchParams(location.search), tier = q.get('tier');
   var h = document.getElementById('h'), p1 = document.getElementById('p1'), p2 = document.getElementById('p2');
   var id = (q.get('r')||'').replace(/\D/g,''), kind = q.get('k') || '';
-  if(tier === 'ga'){ h.textContent = "You're in."; p1.textContent = 'Your ticket is confirmed. Sunday, December 13, 2:00–6:00 PM. Doors open at 1:00 PM.'; p2.textContent = 'The address and gate instructions arrive by email 48 hours before. Come ready to play your music from your phone and trade contacts.'; }
-  else if(tier === 'vip'){ h.textContent = "You're in."; p1.textContent = 'Your VIP seat is confirmed. Sunday, December 13, 2:00–6:00 PM. Doors open at 1:00 PM.'; p2.textContent = 'The address arrives by email 48 hours before. Your private A&R consultation is held by video call the week after the mixer; the link to pick your time comes by email after the event.'; }
-  else if((tier === 'king' || tier === 'torch') && kind === 'balance'){ h.textContent = 'Paid in full.'; p1.textContent = 'Your balance went through. Nothing further is owed.'; p2.textContent = 'Check-in is Friday, December 11 at 12:00 PM. The address and your weekend schedule arrive by email 48 hours before.'; }
-  else if(tier === 'king' || tier === 'torch'){ h.textContent = 'Suite secured.'; p1.textContent = 'Your payment went through and your suite is yours.'; p2.textContent = 'Your pre-arrival assessment link is on its way to your inbox. It takes about 45 minutes and it is due December 9. That is how we build your weekend before you arrive.'; }
+  if(tier === 'ga'){ h.textContent = "You're in."; p1.textContent = 'Your ticket is confirmed. Sunday, January 17, 2:00–6:00 PM. Doors open at 1:00 PM.'; p2.textContent = 'The address and gate instructions arrive by email 48 hours before. Come ready to play your music from your phone and trade contacts.'; }
+  else if(tier === 'vip'){ h.textContent = "You're in."; p1.textContent = 'Your VIP seat is confirmed. Sunday, January 17, 2:00–6:00 PM. Doors open at 1:00 PM.'; p2.textContent = 'The address arrives by email 48 hours before. Your private A&R consultation is held by video call the week after the mixer; the link to pick your time comes by email after the event.'; }
+  else if((tier === 'king' || tier === 'torch') && kind === 'balance'){ h.textContent = 'Paid in full.'; p1.textContent = 'Your balance went through. Nothing further is owed.'; p2.textContent = 'Check-in is Friday, January 15 at 12:00 PM. The address and your weekend schedule arrive by email 48 hours before.'; }
+  else if(tier === 'king' || tier === 'torch'){ h.textContent = 'Suite secured.'; p1.textContent = 'Your payment went through and your suite is yours.'; p2.textContent = 'Your pre-arrival assessment link is on its way to your inbox. It takes about 45 minutes and it is due January 11. That is how we build your weekend before you arrive.'; }
   // Ask the server to confirm the payment with Square so the confirmation email goes out now.
   if(id){ fetch('https://api.torchatl.com/api/crack-the-code/confirm', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: id, kind: kind }) }).catch(function(){}); }
   if(q.get('r')) p2.textContent += ' Reference CTC-' + q.get('r').replace(/\D/g,'') + '.';
