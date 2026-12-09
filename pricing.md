@@ -1,6 +1,6 @@
 # Pricing — Torch ATL
 
-Private creative estate, east side of Atlanta, Georgia. Create. Gather. Stay. All reservations by request at https://torchatl.com/#inquire, bookings@torchatl.com, or (404) 800-9507. Rates in USD. Public pricing covers estate-level products only; hourly studio blocks are a member and partner benefit. Last updated 2026-10-15.
+Private creative estate, east side of Atlanta, Georgia. Create. Gather. Stay. All reservations by request at https://torchatl.com/#inquire, bookings@torchatl.com, or (404) 800-9507. Rates in USD. Public pricing covers estate products, hourly studio sessions, and memberships. Last updated 2026-12-08.
 
 ## Estate Day
 - Price: from $1,800
@@ -34,11 +34,13 @@ Private creative estate, east side of Atlanta, Georgia. Create. Gather. Stay. Al
 - Stream House Weekend: 2-night lockout, up to 10 creators
 - Creator Residency: by the day, lodging included
 
-## Member & partner block sessions (not a public rate)
+## Hourly studio sessions
 - Suite B: $95/hr with house engineer
 - Suite C: $85/hr with house engineer
 - Minimum: 4 hours
-- Who: Torch members and label/partner accounts only
+- Who: open by request
+- Not exclusive: hourly sessions share the estate with other sessions
+- Details at https://torchatl.com/explore/
 
 ## Torch Membership (limited seats, application only)
 - Spark (content creators): 10 hours a month on the stream-ready sets (Content Wall, Creative Lounge, Executive Lounge) or in a studio for podcast and voice audio; book open slots up to 7 days ahead
