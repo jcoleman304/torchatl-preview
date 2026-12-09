@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour and Rates — TORCH ATL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Tour the Torch ATL estate and see membership, hourly studio and estate booking rates.">
+<meta property="og:title" content="TORCH ATL — Tour and Rates">
+<meta property="og:description" content="Tour the estate. Membership, hourly studio and estate booking rates.">
+<meta property="og:image" content="https://torchatl.com/estate/walkthrough-poster.jpg">
+<meta property="og:url" content="https://torchatl.com/rates/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../signin/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark sheet, a single 1080px column. Tour first (film, then rooms grouped Create / Gather / Stay), then two rate tables side by side in spirit: memberships as three cards, bookings as a ruled price list. Gold is reserved for prices and actions. */
+:root{
+  --ink:#0A0A0A;        /* page */
+  --panel:#141311;      /* raised surfaces */
+  --line:#2B2823;       /* rules and borders */
+  --cream:#F5F5F0;      /* primary text */
+  --muted:#A9A498;      /* secondary text */
+  --gold:#D4AF37;       /* prices, actions */
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6}
+img,video{max-width:100%;display:block}
+a{color:var(--gold)}
+a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sheet{max-width:1080px;margin:0 auto;padding:0 24px 56px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;line-height:1.15}
+h2{font-size:clamp(28px,4vw,38px)}
+h3{font-size:22px}
+p{margin:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.lede{color:var(--muted);max-width:62ch}
+.head{display:flex;flex-direction:column;gap:10px}
+
+/* masthead */
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.mast img{height:34px;width:auto}
+.mast nav{display:flex;flex-wrap:wrap;gap:22px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.mast nav a{color:var(--cream);text-decoration:none}
+.mast nav a:hover{color:var(--gold)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-top:-16px}
+.intro h1{font-size:clamp(36px,6vw,60px);margin-top:12px}
+.intro h1 em{font-style:italic;color:var(--gold)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:16px}
+.facts dt{font-family:var(--display);font-size:24px;color:var(--cream);font-variant-numeric:tabular-nums}
+.facts dd{margin:0;font-size:13px;color:var(--muted)}
+
+/* film */
+.film{display:flex;flex-direction:column;gap:20px}
+.film video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.part{appearance:none;background:var(--panel);border:1px solid var(--line);color:var(--cream);font:inherit;text-align:left;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.part b{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.part span{font-size:13px;line-height:1.4}
+.part:hover{border-color:var(--muted)}
+.part.on{border-color:var(--gold)}
+.part.on b{color:var(--gold)}
+.part:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.film .note{font-size:13px;color:var(--muted)}
+
+/* rooms */
+.group{display:flex;flex-direction:column;gap:16px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-top:1px solid var(--line);padding-top:16px}
+.group-head h3{font-size:26px}
+.group-head p{color:var(--muted);font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rooms.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.room{margin:0;display:flex;flex-direction:column;gap:10px}
+.room img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rooms.two .room img{aspect-ratio:16/9}
+.room figcaption{display:flex;flex-direction:column;gap:2px}
+.room b{font-family:var(--display);font-weight:500;font-size:18px}
+.room span{font-size:13px;color:var(--muted);line-height:1.45}
+.tour{display:flex;flex-direction:column;gap:36px}
+
+/* memberships */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tier{background:var(--panel);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.tier.lead{border-color:var(--gold)}
+.tier .for{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:var(--display);font-size:44px;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.tier p{font-size:14px;color:var(--muted)}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+ul.list li{padding-left:16px;position:relative}
+ul.list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--gold)}
+ul.list strong{font-weight:500}
+.fine{font-size:13px;color:var(--muted);max-width:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--muted)}
+.steps li::before{content:"0" counter(s);display:block;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.steps b{display:block;font-family:var(--display);font-weight:500;font-size:19px;color:var(--cream)}
+
+/* bookings */
+.rates{border-top:1px solid var(--line)}
+.rate{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.rate .tag{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.rate .what{font-size:14px;color:var(--muted)}
+.rate .what b{color:var(--cream);font-weight:500}
+.rate .amt{text-align:right;white-space:nowrap}
+.rate .amt .price{font-size:34px}
+.rate .amt .quote{font-family:var(--display);font-size:20px;color:var(--cream)}
+.rate .amt small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.box h3{font-size:19px}
+.box p{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:28px}
+
+/* actions */
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold)}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;font-size:14px}
+.foot .k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.foot .big{font-family:var(--display);font-size:20px}
+.foot a{color:var(--cream)}
+.stamp{font-size:12px;color:var(--muted)}
+
+@media (max-width:860px){
+  .sheet{gap:56px;padding:0 18px 40px}
+  .intro{grid-template-columns:1fr;gap:28px;margin-top:-8px}
+  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers,.steps,.extras,.foot,.parts{grid-template-columns:1fr}
+  .rate{grid-template-columns:1fr}
+  .rate .amt{text-align:left}
+}
+@media (max-width:440px){
+  .rooms.two{grid-template-columns:1fr}
+  .mast nav{gap:14px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="mast">
+    <img src="img/logo.png" alt="Torch ATL">
+    <nav aria-label="On this page">
+      <a href="#tour">Tour</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#hourly">Hourly</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <div class="head">
+      <p class="eyebrow">Private creative estate · Just outside Atlanta</p>
+      <h1>Make records. <em>Make yourself at home.</em></h1>
+      <p class="lede">Record, write, and create content at a private estate with two professional studios, three guest suites, lounges, and a chef’s kitchen. Join for monthly studio hours or reserve the entire estate for a day or an overnight stay.</p>
+      <div class="cta" style="margin-top:10px"><a class="btn solid" href="#memberships">View Rates &amp; Booking Options</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>5,021 sq ft</dt><dd>one gated estate</dd></div>
+      <div><dt>2 studios</dt><dd>Suite B and Suite C, run at the same time</dd></div>
+      <div><dt>3 guest suites</dt><dd>up to 10 guests overnight</dd></div>
+      <div><dt>15 cars</dt><dd>gated parking</dd></div>
+      <div><dt>25 min</dt><dd>from Hartsfield-Jackson airport</dd></div>
+      <div><dt>20 min</dt><dd>from Downtown Atlanta</dd></div>
+    </dl>
+  </div>
+
+  <section id="tour" class="tour">
+    <div class="film">
+      <div class="head">
+        <p class="eyebrow">The tour</p>
+        <h2>Walk the estate in a minute and a half.</h2>
+      </div>
+      <video controls preload="none" playsinline poster="../estate/walkthrough-poster.jpg" src="../camps/walkthrough.mp4" aria-label="Video tour of the Torch ATL estate, one minute 26 seconds, with sound"></video>
+      <p class="note">1:26 · Sound on · Both studios, the lounges, the guest suites, the deck and the grounds.</p>
+    </div>
+
+    <div class="film">
+      <div class="head">
+        <p class="eyebrow">The full walk-through</p>
+        <h2>Have seven minutes? See every room.</h2>
+      </div>
+      <video controls preload="none" playsinline poster="img/full-poster.jpg" src="full-tour.mp4" aria-label="Full walk-through of the Torch ATL estate, seven minutes 22 seconds, with music"></video>
+      <p class="note">7:22 · Sound on · A slower walk through the whole estate, room by room.</p>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h3>Create</h3><p>Where the work gets made.</p></div>
+      <div class="rooms">
+        <figure class="room"><img src="img/suite-b.jpg" alt="Suite B control desk with monitors" loading="lazy"><figcaption><b>Suite B</b><span>Recording and vocals. Neumann U87, Neve 1073 SPX, Tube-Tech CL1B, Apollo X6.</span></figcaption></figure>
+        <figure class="room"><img src="img/suite-c.jpg" alt="Suite C production desk with keyboard" loading="lazy"><figcaption><b>Suite C</b><span>Writing and production. Neumann TLM 103, UA LA-610 MkII, Apollo X8.</span></figcaption></figure>
+        <figure class="room"><img src="img/content-wall.jpg" alt="Content Wall with a seamless backdrop" loading="lazy"><figcaption><b>Content Wall</b><span>Three backdrops for shoots, streams and rollout content.</span></figcaption></figure>
+        <figure class="room"><img src="img/creative-lounge.jpg" alt="Creative Lounge with leather sectional" loading="lazy"><figcaption><b>Creative Lounge</b><span>PS5 and a sectional. Doubles as a gaming and stream set.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h3>Gather</h3><p>Where the team sits down together.</p></div>
+      <div class="rooms">
+        <figure class="room"><img src="img/strategy-room.jpg" alt="Strategy Room conference table" loading="lazy"><figcaption><b>Strategy Room</b><span>Off-sites, workshops, presentations and production meetings.</span></figcaption></figure>
+        <figure class="room"><img src="img/executive-lounge.jpg" alt="Executive Lounge seating" loading="lazy"><figcaption><b>Executive Lounge</b><span>Listening evenings, hosted conversations, a stream-ready set.</span></figcaption></figure>
+        <figure class="room"><img src="img/kitchen.jpg" alt="Chef's kitchen with black cabinets and island" loading="lazy"><figcaption><b>Chef’s Kitchen</b><span>Full kitchen at the center of the estate. Private chef on request.</span></figcaption></figure>
+        <figure class="room"><img src="img/deck.jpg" alt="Outdoor deck with dining table and grill" loading="lazy"><figcaption><b>Deck &amp; Grill</b><span>Outdoor dining on private, gated grounds.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h3>Stay</h3><p>Where the roster sleeps on property.</p></div>
+      <div class="rooms two">
+        <figure class="room"><img src="img/torch-suite.jpg" alt="The Torch Suite bedroom" loading="lazy"><figcaption><b>The Torch Suite</b><span>The primary suite, with a sitting area, jacuzzi tub and rainfall shower.</span></figcaption></figure>
+        <figure class="room"><img src="img/king-suite.jpg" alt="King guest suite with gold headboard" loading="lazy"><figcaption><b>King I &amp; King II</b><span>Two king guest suites, each with its own bathroom.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="memberships">
+    <div class="head">
+      <p class="eyebrow">Memberships · By application</p>
+      <h2>Ten hours every month.</h2>
+      <p class="lede">Each membership loads your account with ten hours a month. Book any open slot Monday to Saturday, in sessions of three hours or longer. Seats are limited.</p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <p class="for">Content creators</p>
+        <h3>Spark</h3>
+        <div class="price">$500<small>a month</small></div>
+        <p>For podcasters, streamers and creators who need a set, not a booth.</p>
+        <ul class="list">
+          <li><strong>10 hours</strong> a month on the sets</li>
+          <li>Content Wall, Creative Lounge and Executive Lounge, stream-ready</li>
+          <li>Broadcast audio in a studio for podcasts and voice-over</li>
+          <li>Member rate on events, camps, stays and hosting</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <p class="for">Studio</p>
+        <h3>Flame</h3>
+        <div class="price">$500<small>a month</small></div>
+        <p>For artists, writers and producers who run their own sessions.</p>
+        <ul class="list">
+          <li><strong>10 studio hours</strong> a month in Suite B or Suite C</li>
+          <li>Bring your own engineer, or book one of ours at the member rate</li>
+          <li>Member rate on events, camps, stays and hosting</li>
+        </ul>
+      </div>
+      <div class="tier lead">
+        <p class="for">Studio + engineer</p>
+        <h3>Blaze</h3>
+        <div class="price">$750<small>a month</small></div>
+        <p>For members who want a Torch engineer on every session.</p>
+        <ul class="list">
+          <li><strong>10 studio hours</strong> a month in Suite B or Suite C</li>
+          <li><strong>Torch engineer included</strong> on every session</li>
+          <li>A deeper member rate on events, camps, stays and hosting</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fine">All memberships: three-month minimum, then month to month · book up to 7 days ahead · unused hours roll into the next month · bring up to five registered guests · cancel a session 24 hours ahead and the hours return · first notice of new events and camp dates. Overnight stays, camps and estate days are booked separately at the member rate.</p>
+
+    <ol class="steps">
+      <li><b>Apply</b>Six questions about who you are and what you’re building. About five minutes.</li>
+      <li><b>Tour</b>If it’s a fit, you pick a time and walk the estate with us in person.</li>
+      <li><b>Decide</b>We send your offer and terms. Accept, and your hours load the same day.</li>
+    </ol>
+
+    <div class="cta"><a class="btn solid" href="../membership/">Apply for membership</a></div>
+  </section>
+
+  <section id="hourly">
+    <div class="head">
+      <p class="eyebrow">Studio sessions · By the hour</p>
+      <h2>Book a suite by the hour.</h2>
+      <p class="lede">Block sessions in either studio, with a house engineer in the room. Four-hour minimum. Open to Torch members and label and partner accounts.</p>
+    </div>
+    <div class="rates">
+      <div class="rate">
+        <div><h3>Suite B</h3><p class="tag">House engineer included · 4-hour minimum</p></div>
+        <p class="what"><b>Recording, vocals, voice-over, podcast and ADR.</b> Neumann U87, Neve 1073 SPX, Tube-Tech CL1B, UAD Apollo X6, Pro Tools.</p>
+        <div class="amt"><div class="price">$95</div><small>per hour</small></div>
+      </div>
+      <div class="rate">
+        <div><h3>Suite C</h3><p class="tag">House engineer included · 4-hour minimum</p></div>
+        <p class="what"><b>Writing, production, podcast and smaller sessions.</b> Neumann TLM 103, UA LA-610 MkII, UAD Apollo X8, Pro Tools.</p>
+        <div class="amt"><div class="price">$85</div><small>per hour</small></div>
+      </div>
+    </div>
+    <p class="fine">Hourly sessions share the estate with other sessions. Only estate bookings below are exclusive to one client.</p>
+  </section>
+
+  <section id="bookings">
+    <div class="head">
+      <p class="eyebrow">Bookings · By request</p>
+      <h2>Reserve the whole estate.</h2>
+      <p class="lede">Every estate booking is exclusive to one client. Send your dates and what you’re planning, and a tailored quote follows.</p>
+    </div>
+
+    <div class="rates">
+      <div class="rate">
+        <div><h3>Estate Day</h3><p class="tag">Up to 12 consecutive hours · no overnight</p></div>
+        <p class="what"><b>Suite B and Suite C, Content Wall, Strategy Room, both lounges, chef’s kitchen, deck and grounds, gated parking.</b> For productions, brand and film shoots, podcast and stream days, hosted days.</p>
+        <div class="amt"><div class="price">$1,800</div><small>starting rate</small></div>
+      </div>
+      <div class="rate">
+        <div><h3>Estate Lockout</h3><p class="tag">Overnight · 2-night minimum</p></div>
+        <p class="what"><b>Everything in the Estate Day, plus all three guest suites for up to 10 guests, 24-hour creative access and a dedicated coordinator.</b> For album lock-ins, writing camps, team off-sites and stream-house weekends.</p>
+        <div class="amt"><div class="price">$1,500</div><small>per night, starting rate</small></div>
+      </div>
+      <div class="rate">
+        <div><h3>Private Event</h3><p class="tag">Hosted · invite-only</p></div>
+        <p class="what"><b>Strategy Room, both lounges, deck and grill, chef’s kitchen.</b> For private dinners, launches and listening evenings, workshops, industry gatherings and premieres. Overnight can be added.</p>
+        <div class="amt"><div class="quote">Quoted by scope</div></div>
+      </div>
+      <div class="rate">
+        <div><h3>Residency</h3><p class="tag">Lodging included · by the day</p></div>
+        <p class="what"><b>Guest suites, 24-hour access, housekeeping and turnover, chef options, dedicated coordinator.</b> A few nights to multi-week, for artists, creators, executives and production teams.</p>
+        <div class="amt"><div class="quote">Quoted by scope</div></div>
+      </div>
+    </div>
+
+    <div class="extras">
+      <div class="box">
+        <h3>Add to any booking</h3>
+        <ul class="list">
+          <li>Engineer</li>
+          <li>Private chef and catering, from $300 a day</li>
+          <li>Photographer and videographer</li>
+          <li>A/V and livestream, lighting kit</li>
+          <li>Security and transportation</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>How a booking is confirmed</h3>
+        <ul class="list">
+          <li>Request your dates; every request is reviewed personally</li>
+          <li>50% deposit on confirmation</li>
+          <li>Estate agreement signed before dates lock</li>
+          <li>The address is shared on a confirmed booking only</li>
+        </ul>
+        <p>Labels, publishers and management companies can ask about prepaid camp accounts.</p>
+      </div>
+    </div>
+
+    <div class="cta"><a class="btn solid" href="../#inquire">Request dates</a><a class="btn" href="../tour/">Share the video tour</a></div>
+  </section>
+
+  <footer id="contact">
+    <div class="foot">
+      <div><p class="k">Reserve or ask a question</p><p class="big">bookings@torchatl.com</p><p class="big">(404) 800-9507</p></div>
+      <div><p class="k">Online</p><p><a href="../">torchatl.com</a></p><p><a href="../membership/">torchatl.com/membership</a></p></div>
+      <div><p class="k">Follow</p><p><a href="https://instagram.com/torchatlhq">Instagram @torchatlhq</a></p><p><a href="https://youtube.com/@torchatl">YouTube @torchatl</a></p></div>
+    </div>
+    <p class="stamp" style="margin-top:28px">Rates in USD, current as of December 2026. Starting rates; final quotes depend on dates and scope. Create · Gather · Stay.</p>
+  </footer>
+
+</div>
+</body>
+</html>
